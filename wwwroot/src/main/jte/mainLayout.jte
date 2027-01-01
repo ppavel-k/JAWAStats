@@ -1,20 +1,20 @@
-<%--@import boutique.model.BaseLayout--%>
+
 @import gg.jte.Content
 
-<%--@param BaseLayout baseLayout--%>
+
 @param Content centralViewPort
-<%--@param Content footer = null--%>
+
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <title>Welcome!</title>
-<%--    <link type="text/css" rel="stylesheet" href="${baseLayout.getServerPath()}/css/materialize.min.css"--%>
-<%--          media="screen,projection"/>--%>
-<%--    <link type="text/css" rel="stylesheet" href="${baseLayout.getServerPath()}/css/icons.css"--%>
-<%--          media="screen,projection"/>--%>
-<%--    <link type="text/css" rel="stylesheet" href="${baseLayout.getServerPath()}/css/main.css"--%>
-<%--          media="screen,projection"/>--%>
+    <link type="text/css" rel="stylesheet" href="/css/materialize.min.css"
+          media="screen,projection"/>
+    <link type="text/css" rel="stylesheet" href="/css/icons.css"
+          media="screen,projection"/>
+    <link type="text/css" rel="stylesheet" href="/css/main.css"
+          media="screen,projection"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta charset="UTF-8"/>
 </head>
@@ -82,14 +82,14 @@
                     <li><a href="#!">Stand with Ukraine</a></li>
                 </ul>
             </div>
-<%--            <div class="col s6 m3">V. ${baseLayout.getApplicationVersion()}</div>--%>
+
         </div>
     </div>
 </footer>
 
-<%--<script type="text/javascript" src="${baseLayout.getServerPath()}/js/materialize.min.js"></script>--%>
-<%--<script type="text/javascript" src="${baseLayout.getServerPath()}/js/main.js"></script>--%>
-<%--<script type="text/javascript" src="${baseLayout.getServerPath()}/js/img_res.js"></script>--%>
+<script type="text/javascript" src="/js/materialize.min.js"></script>
+<script type="text/javascript" src="/js/main.js"></script>
+
 </body>
 
 </html>

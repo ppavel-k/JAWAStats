@@ -1,41 +1,30 @@
 package root.model.aggregation;
 
-import lombok.Getter;
-import lombok.Setter;
-
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.Locale;
-import java.util.Objects;
 
-@Getter
-@Setter
-public class DayOfYear {
-    Integer year; // 0-99
-    Integer day; // 0-365
-    LocalDate date;
-    int dayOfWeekNumber;
-    int weekNumber;
+public record DayOfYear(int year, int dayOfYear, int month, LocalDate date, int dayOfWeekNumber, int weekNumber) {
 
-    public DayOfYear(Integer year, Integer day) {
-        this.year = year % 2000;
-        this.day = day;
-        this.date = LocalDate.ofYearDay(year, day);
-        this.dayOfWeekNumber = date.getDayOfWeek().getValue() - 1;
-        WeekFields weekFields = WeekFields.of(Locale.getDefault());
-        this.weekNumber = date.get(weekFields.weekOfWeekBasedYear());
+    public DayOfYear(int year, int dayOfYear) {
+        this(year, dayOfYear, monthOf(year, dayOfYear), LocalDate.ofYearDay(year, dayOfYear),
+                dayOfWeekNumberOf(year, dayOfYear), weekNumberOf(year, dayOfYear));
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        DayOfYear year1 = (DayOfYear) o;
-        return Objects.equals(year, year1.year) && Objects.equals(day, year1.day);
+    private static int monthOf(int year, int dayOfYear) {
+        return LocalDate.ofYearDay(year, dayOfYear).getMonthValue() - 1;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(year, day);
+    private static int dayOfWeekNumberOf(int year, int dayOfYear) {
+        return LocalDate.ofYearDay(year, dayOfYear).getDayOfWeek().getValue() - 1;
+    }
+
+    private static int weekNumberOf(int year, int dayOfYear) {
+        return LocalDate.ofYearDay(year, dayOfYear).get(WeekFields.of(Locale.FRANCE).weekOfWeekBasedYear());
+    }
+
+    public DayOfWeek dayOfWeek() {
+        return date.getDayOfWeek();
     }
 }

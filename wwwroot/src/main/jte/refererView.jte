@@ -1,28 +1,22 @@
-@import root.model.Report
-@import root.model.aggregation.DayOfYearReferer
-@import root.model.view.Month
-@import root.service.ReportService
-@import java.time.LocalDate
-@import java.util.Map
+@import root.model.view.OverviewView
+@import root.model.view.OverviewView.RefererRow
+@import root.model.view.OverviewView.RefererEntry
 
-@param Report overview
-@param Map<Integer, String> monthlyView
+@param OverviewView overview
 
 Referer view
 <table class="refererView">
-    @for (Month month: overview.getYear().getMonths())
+    @for (RefererRow row : overview.referers())
         <tr>
             <td>
                 <br/><br/><br/>
-                ${month.getMonthName().getFullName()}
+                ${row.monthName().getFullName()}
             </td>
         </tr>
         <tr>
             <td>
-                @for (Map.Entry<DayOfYearReferer, Integer> entry : overview.getAggregate().getDayOfYearRefererHits().getHits().entrySet())
-                    @if (entry.getKey().getYear().equals(overview.getYear().getYear()) && entry.getKey().getMonth() == month.getMonthName().ordinal())
-                        ${entry.getKey().getReferer()} : ${entry.getValue()}<br/>
-                    @endif
+                @for (RefererEntry entry : row.entries())
+                    ${entry.referer()} : ${entry.hits()}<br/>
                 @endfor
             </td>
         </tr>

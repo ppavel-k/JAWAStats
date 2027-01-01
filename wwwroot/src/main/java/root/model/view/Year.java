@@ -1,26 +1,13 @@
 package root.model.view;
 
-import lombok.Getter;
-import lombok.Setter;
-
 import java.util.Arrays;
 import java.util.List;
 
-@Getter
-@Setter
-public class Year {
+public record Year(int year, List<Month> months) {
 
-    Integer year;
-    Month[] months = new Month[12];
-    List<WeekDayName> weekDayNames;
-
-    public Year(Integer year) {
-        this.year = year % 2000;
-        Arrays.stream(MonthName.values()).forEach(
-                month -> {
-                    months[month.ordinal()] = new Month(year, month.ordinal());
-                }
-        );
+    public Year(int year) {
+        this(year, Arrays.stream(MonthName.values())
+                .map(name -> new Month(year, name.ordinal()))
+                .toList());
     }
-
 }

@@ -1,0 +1,18 @@
+# Build output
+target/
+jte-classes/
+wwwroot/src/jte-classes/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.iws
+
+# Logs / local data
+*.log
+!wwwroot/src/test/resources/caddy.log
+logs/
+
+# OS
+.DS_Store
