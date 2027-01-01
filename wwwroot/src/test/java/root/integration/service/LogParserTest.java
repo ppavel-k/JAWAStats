@@ -1,4 +1,4 @@
-package root.service;
+package root.integration.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -12,6 +12,8 @@ import root.model.aggregation.DayOfYearHost;
 import root.model.aggregation.DayOfYearPage;
 import root.model.aggregation.DayOfYearReferer;
 import root.model.aggregation.MonthOfYear;
+import root.service.AggregateService;
+import root.service.ParseService;
 
 import java.io.IOException;
 import java.net.URISyntaxException;

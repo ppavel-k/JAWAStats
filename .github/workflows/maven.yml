@@ -17,5 +17,7 @@ jobs:
           java-version: "21"
           distribution: "temurin"
           cache: maven
+      - name: Install Playwright Chromium for e2e tests
+        run: npx playwright@1.49.0 install --with-deps chromium
       - name: Build and test with Maven
         run: ./mvnw -B verify --file pom.xml

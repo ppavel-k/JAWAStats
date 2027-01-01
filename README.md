@@ -6,6 +6,55 @@ Inspired by end of life AWStats (see below) and focused only on Caddy server sid
 
 Development is in progress.
 
+## Running
+
+```bash
+./mvnw verify          # build + all tests (unit, integration, e2e)
+./mvnw spring-boot:run # start the app (port 7770, login admin/admin by default)
+```
+
+Log file, zone and credentials are externalized in `wwwroot/src/main/resources/application.properties`
+(`app.log-path`, `app.zone-id`, `app.auth.*`; override with `JAWA_STATS_LOG_PATH` / `JAWA_STATS_PASSWORD`).
+See [docs/testing.md](docs/testing.md) for the test layout and e2e screenshots.
+
+## Roadmap
+
+JAWAStats is a Caddy-only successor to AWStats: plain JSON log file in, in-memory aggregation,
+no database. Aggregation is cached until the log file's last-modified time changes.
+
+### Done
+
+- [x] Runnable build (`root.JawaStats` main class), externalized configuration
+- [x] Immutable `record` models, French (`Locale.FRANCE`, `Europe/Paris`) calendar views
+- [x] Monthly / weekly / referer reports, "last processed" date, single-user form login
+- [x] Test pyramid: unit, integration (`MockMvc` + real parse pipeline), e2e with Playwright screenshots
+
+### Next: foundation & reliability
+
+- [ ] Incremental log processing with `WatchService` (parse only new lines)
+- [ ] Log rotation handling (switch to the rotated file)
+- [ ] Decide persistence: file-based snapshot vs. database (currently in-memory only)
+
+### AWStats parity
+
+- [ ] Browser / OS detection from `User-Agent`
+- [ ] Search-engine & keyword tracking from referers
+- [ ] Bot classification beyond the `From` header (Googlebot vs. scrapers)
+- [ ] Geographic statistics (GeoIP)
+- [ ] Session tracking (inactivity gap, bounce rate, entry/exit pages)
+
+### UX
+
+- [ ] Date-range filtering (currently year only)
+- [ ] Export reports as CSV / JSON
+- [ ] Live dashboard (SSE / WebSockets)
+- [ ] Fully responsive Materialize layout
+
+### Architecture
+
+- [ ] REST API (`GET /api/overview?year=...`) for integrations
+- [ ] Pluggable log formats (Nginx, Apache) behind the Caddy parser
+
 # AWStats - Advanced Web Statistics
 
 AWStats (Advanced Web Statistics) was a powerful, full-featured web server
