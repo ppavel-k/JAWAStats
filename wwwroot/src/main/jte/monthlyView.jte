@@ -1,97 +1,51 @@
-@import root.model.Report
-@import root.model.view.Month
-@import java.util.Map
+@import root.model.view.OverviewView
+@import root.model.view.MonthlyRow
 
-@param Report overview
+@param OverviewView overview
 
 <table class="monthlyView">
     <thead>
-    <td></td>
-    @for (Month month: overview.getYear().getMonths())
-        <th>${month.getMonthName().getShortName()}</th>
-    @endfor
+    <tr>
+        <td></td>
+        @for (MonthlyRow row : overview.monthlyRows())
+            <th>${row.monthName().getShortName()}</th>
+        @endfor
+    </tr>
     </thead>
     <tr>
         <td>Page hits:</td>
-        @for (Month month: overview.getYear().getMonths())
-            <td>
-                ${overview.getAggregate().getDayOfYearPageHits().getHits()
-                        .entrySet().stream()
-                        .filter(es ->
-                            es.getKey().getMonth().equals(month.getMonthName().ordinal())
-                            && es.getKey().getYear().equals(overview.getYear().getYear()))
-                        .mapToInt(Map.Entry::getValue)
-                        .sum()}
-            </td>
+        @for (MonthlyRow row : overview.monthlyRows())
+            <td>${row.pageHits()}</td>
         @endfor
     </tr>
     <tr>
         <td>Unique hosts (w/o bots):</td>
-        @for (Month month: overview.getYear().getMonths())
-            <td>
-                ${overview.getAggregate().getDayOfYearHostHits().getHits()
-                        .entrySet().stream()
-                        .filter(es ->
-                            es.getKey().getMonth().equals(month.getMonthName().ordinal())
-                            && es.getKey().getYear().equals(overview.getYear().getYear()))
-                        .count()}
-            </td>
+        @for (MonthlyRow row : overview.monthlyRows())
+            <td>${row.uniqueHosts()}</td>
         @endfor
     </tr>
     <tr>
         <td>Total hits:</td>
-        @for (Month month: overview.getYear().getMonths())
-            <td>
-                ${overview.getAggregate().getMonthOfYearHits().getHits()
-                        .entrySet().stream()
-                        .filter(es ->
-                            es.getKey().getMonth().equals(month.getMonthName().ordinal())
-                            && es.getKey().getYear().equals(overview.getYear().getYear()))
-                        .map(Map.Entry::getValue)
-                        .findFirst().orElse(0)}
-            </td>
+        @for (MonthlyRow row : overview.monthlyRows())
+            <td>${row.totalHits()}</td>
         @endfor
     </tr>
     <tr>
         <td>Bot hits:</td>
-        @for (Month month: overview.getYear().getMonths())
-            <td>
-                ${overview.getAggregate().getDayOfYearBotHits().getHits()
-                        .entrySet().stream()
-                        .filter(es ->
-                            es.getKey().getMonth().equals(month.getMonthName().ordinal())
-                            && es.getKey().getYear().equals(overview.getYear().getYear()))
-                        .mapToInt(Map.Entry::getValue)
-                        .sum()}
-            </td>
+        @for (MonthlyRow row : overview.monthlyRows())
+            <td>${row.botHits()}</td>
         @endfor
     </tr>
     <tr>
         <td>Asset hits:</td>
-        @for (Month month: overview.getYear().getMonths())
-            <td>
-                ${overview.getAggregate().getDayOfYearAssetHits().getHits()
-                        .entrySet().stream()
-                        .filter(es ->
-                            es.getKey().getMonth().equals(month.getMonthName().ordinal())
-                            && es.getKey().getYear().equals(overview.getYear().getYear()))
-                        .mapToInt(Map.Entry::getValue)
-                        .sum()}
-            </td>
+        @for (MonthlyRow row : overview.monthlyRows())
+            <td>${row.assetHits()}</td>
         @endfor
     </tr>
     <tr>
         <td>Unique hosts (incl. bots):</td>
-        @for (Month month: overview.getYear().getMonths())
-            <td>
-                ${overview.getAggregate().getDayOfYearAllHostHits().getHits()
-                        .entrySet().stream()
-                        .filter(es ->
-                            es.getKey().getMonth().equals(month.getMonthName().ordinal())
-                            && es.getKey().getYear().equals(overview.getYear().getYear()))
-                        .count()}
-            </td>
+        @for (MonthlyRow row : overview.monthlyRows())
+            <td>${row.uniqueAllHosts()}</td>
         @endfor
     </tr>
-
 </table>

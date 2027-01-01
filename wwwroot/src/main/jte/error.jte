@@ -1,7 +1,3 @@
-<%--@import boutique.model.BaseLayout--%>
-
-<%--@param BaseLayout baseLayout--%>
-
 @template.mainLayout(
 centralViewPort = @`
 
